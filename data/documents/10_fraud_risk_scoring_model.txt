@@ -1,0 +1,162 @@
+FRAUD RISK SCORING MODEL DOCUMENTATION
+Document ID: MDL-FRS-2024-010
+Version: 3.2
+Effective Date: January 1, 2024
+Department: Fraud Analytics / Model Risk Management
+Classification: Internal Use Only — Restricted
+
+=============================================================
+1. MODEL OVERVIEW
+=============================================================
+
+The Fraud Risk Scoring Model (FRSM v3.2) is a real-time machine learning model that assigns a fraud probability score (0–1000) to every card transaction processed through the institution's payment network. The model is the primary automated decision engine for real-time transaction authorization, working in conjunction with rule-based systems.
+
+Model Architecture: Gradient Boosted Decision Trees (XGBoost)
+Training Data: 18 months of transaction history (July 2022 — December 2023)
+Training Set Size: 45 million transactions (0.15% fraud rate)
+Feature Count: 127 engineered features
+Inference Latency: < 50ms (p99)
+Model Refresh Cycle: Semi-annual (next scheduled: July 2024)
+
+=============================================================
+2. SCORE INTERPRETATION
+=============================================================
+
+Score Range | Risk Level | Action
+0–199      | Very Low   | Auto-approve
+200–499    | Low        | Approve with logging
+500–699    | Medium     | Approve with enhanced monitoring
+700–849    | High       | Step-up authentication required
+850–949    | Very High  | Decline + alert to cardholder
+950–1000   | Critical   | Decline + immediate card block + investigator alert
+
+Operational Thresholds:
+- Authorization Decline Threshold: 850 (transactions scoring >= 850 are declined)
+- Alert Generation Threshold: 700 (transactions scoring >= 700 generate alerts for review)
+- These thresholds are periodically adjusted based on false positive/negative analysis
+
+=============================================================
+3. FEATURE CATEGORIES
+=============================================================
+
+3.1 Transaction Features (32 features)
+- Transaction amount (raw and normalized)
+- Merchant Category Code (MCC)
+- Transaction type (purchase, cash advance, refund, etc.)
+- Card-present vs. card-not-present indicator
+- 3D Secure authentication status
+- CVV verification status
+- AVS match result
+- Point-of-sale entry mode
+- Currency and cross-border indicator
+
+3.2 Velocity Features (28 features)
+- Number of transactions in last 1 hour, 6 hours, 24 hours, 7 days
+- Total spend in last 1 hour, 6 hours, 24 hours, 7 days
+- Number of unique merchants in last 24 hours
+- Number of unique MCCs in last 24 hours
+- Number of declined transactions in last 24 hours
+- Time since last transaction
+- Average inter-transaction time (rolling 30 days)
+
+3.3 Behavioral Features (35 features)
+- Deviation from typical transaction amount (z-score)
+- Deviation from typical merchant category
+- Day-of-week and hour-of-day patterns
+- Weekend vs. weekday spending patterns
+- Online vs. in-store transaction ratio deviation
+- Recurring payment indicator
+- New merchant indicator (first transaction at this merchant)
+- Travel indicator (distance from home zip code)
+
+3.4 Account Features (18 features)
+- Account age (days since opening)
+- Average monthly spend (3-month, 6-month, 12-month)
+- Credit utilization ratio
+- Number of previous fraud events
+- Days since last fraud event
+- Account risk rating
+- Number of cards on the account
+- Recent account changes (address, phone, email)
+
+3.5 Device & Network Features (14 features)
+- IP geolocation (country, state, city)
+- IP risk score (from threat intelligence feed)
+- Device fingerprint match/mismatch
+- VPN/proxy/TOR indicator
+- Browser and OS consistency
+- Session duration before transaction
+
+=============================================================
+4. MODEL PERFORMANCE
+=============================================================
+
+4.1 Current Performance Metrics (as of December 2023)
+
+Detection Performance:
+- AUC-ROC: 0.967
+- Precision at 3% FPR: 72.4%
+- Recall at 3% FPR: 89.1%
+- F1 Score at optimal threshold: 0.804
+
+Operational Performance:
+- True Positive Rate (at threshold 850): 84.2% of fraud caught
+- False Positive Rate (at threshold 850): 1.8% of legitimate transactions declined
+- False Negative Rate: 15.8% of fraud not caught at authorization
+- Estimated Annual Fraud Prevented: $28.5M
+- Estimated Annual Customer Friction (false declines): $4.2M in declined legitimate transactions
+
+4.2 Model Monitoring
+The model is continuously monitored for:
+- Score distribution stability (Population Stability Index < 0.1)
+- Feature drift (Kolmogorov-Smirnov test on each feature monthly)
+- Performance degradation (monthly AUC recalculation on recent data)
+- Bias analysis (demographic fairness metrics reviewed quarterly)
+
+=============================================================
+5. MODEL GOVERNANCE
+=============================================================
+
+5.1 Model Risk Management
+- Model classified as Tier 1 (high-impact) under the Model Risk Management framework
+- Annual independent validation required
+- Material changes require Model Risk Committee approval
+- Champion/challenger testing required for all threshold changes
+
+5.2 Change Management
+All model changes follow this process:
+1. Development and testing in sandbox environment
+2. Backtesting on 6 months of historical data
+3. Shadow scoring in production (scoring without action) for 30 days
+4. Model Risk Committee review and approval
+5. Gradual production rollout with monitoring
+6. Post-implementation review at 30, 60, and 90 days
+
+5.3 Documentation Requirements
+- Model development documentation (methodology, data, assumptions)
+- Validation report (independent review of model performance)
+- Ongoing monitoring reports (monthly)
+- Annual model review report
+
+=============================================================
+6. KNOWN LIMITATIONS
+=============================================================
+
+1. Cold Start Problem: New accounts (< 30 days) have limited behavioral history, reducing model accuracy. Mitigated by default risk scores based on application data.
+
+2. Emerging Fraud Patterns: The model may not immediately detect novel fraud schemes not represented in training data. Mitigated by rule-based overlays and rapid model refresh capability.
+
+3. Class Imbalance: Fraud transactions represent only 0.15% of total transactions. Addressed through SMOTE oversampling and class-weighted loss functions during training.
+
+4. Cross-Border Transactions: Model performance is lower for international transactions due to different merchant behaviors and limited data from foreign acquirers.
+
+5. Real-Time Feature Availability: Some features (e.g., 30-day behavioral profiles) may have latency in updating, which can temporarily reduce accuracy for rapidly changing accounts.
+
+=============================================================
+7. FUTURE ENHANCEMENTS (ROADMAP)
+=============================================================
+
+Q2 2024: Integrate device behavioral biometrics features (typing patterns, touch pressure)
+Q3 2024: Deploy deep learning ensemble (LSTM + XGBoost) for sequence-aware scoring
+Q4 2024: Implement real-time model retraining pipeline for faster adaptation
+Q1 2025: Add graph neural network features for fraud ring detection

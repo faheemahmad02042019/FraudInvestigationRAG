@@ -1,0 +1,121 @@
+FRAUD INVESTIGATION REPORT
+Case Number: 2024-001
+Classification: Credit Card Fraud — Card-Not-Present (CNP)
+Status: Closed — Confirmed Fraud
+Date Opened: January 15, 2024
+Date Closed: February 28, 2024
+Lead Investigator: Sarah Mitchell, CFE
+Reviewed By: James Chen, Senior Fraud Analyst
+
+=============================================================
+EXECUTIVE SUMMARY
+=============================================================
+
+This report documents the investigation into unauthorized credit card transactions totaling $47,892.31 across 23 merchants over a 72-hour period beginning January 12, 2024. The affected account holder, Mr. Robert Kinsley (account ending in 4417), reported the unauthorized activity on January 15, 2024. Investigation confirmed card-not-present fraud originating from compromised credentials obtained via a phishing campaign.
+
+=============================================================
+VICTIM INFORMATION
+=============================================================
+
+Account Holder: Robert J. Kinsley
+Account Number: ****-****-****-4417
+Card Type: Visa Signature
+Credit Limit: $25,000 (temporarily exceeded due to fraud)
+Account Open Date: March 2019
+Previous Fraud History: None
+Customer Segment: Premium Banking
+
+=============================================================
+TIMELINE OF EVENTS
+=============================================================
+
+January 10, 2024 — Phishing email received by victim disguised as a bank security alert. Email contained a link to a spoofed login page at "secure-bankverify[.]com."
+
+January 11, 2024 — Victim entered full card credentials, CVV, and online banking password into the phishing site. Credentials harvested by threat actor.
+
+January 12, 2024 (02:14 AM EST) — First unauthorized transaction: $1,299.99 at ElectroMax Online (consumer electronics).
+
+January 12–14, 2024 — 22 additional transactions across digital goods retailers, online marketplaces, and cryptocurrency exchanges. Transaction amounts ranged from $89.00 to $4,500.00.
+
+January 14, 2024 (11:47 PM EST) — Automated fraud detection system triggered alert based on velocity rules (>10 transactions in 24 hours) and geographic anomaly (transactions from IP addresses in Eastern Europe while cardholder is US-based).
+
+January 15, 2024 — Cardholder contacted bank after receiving transaction alerts. Card immediately blocked. Case opened.
+
+January 16–February 15, 2024 — Investigation conducted. Digital forensics traced transactions to IP addresses associated with a known cybercriminal group operating out of Romania.
+
+February 28, 2024 — Case closed. Full reimbursement of $47,892.31 issued to cardholder. SAR filed with FinCEN (SAR #2024-FIN-00892).
+
+=============================================================
+TRANSACTION ANALYSIS
+=============================================================
+
+Total Unauthorized Amount: $47,892.31
+Number of Transactions: 23
+Average Transaction: $2,082.27
+
+Merchant Categories:
+- Consumer Electronics: $12,499.97 (5 transactions)
+- Digital Gift Cards: $8,750.00 (6 transactions)
+- Cryptocurrency Exchanges: $13,500.00 (3 transactions)
+- Online Marketplaces: $7,142.34 (5 transactions)
+- Gaming/Digital Goods: $6,000.00 (4 transactions)
+
+All transactions were Card-Not-Present (CNP) with no 3D Secure authentication. Merchants flagged as high-risk for CNP fraud were disproportionately targeted.
+
+IP Analysis:
+- 18 transactions originated from IP range 185.220.xxx.xxx (Bucharest, Romania)
+- 5 transactions routed through TOR exit nodes
+- No transactions matched cardholder's known IP addresses or locations
+
+=============================================================
+EVIDENCE COLLECTED
+=============================================================
+
+1. Phishing email headers and URL analysis (Exhibit A)
+2. Transaction logs with timestamps and IP addresses (Exhibit B)
+3. Cardholder statement and affidavit (Exhibit C)
+4. Merchant dispute documentation (Exhibit D)
+5. IP geolocation and threat intelligence reports (Exhibit E)
+6. Automated fraud detection system alerts (Exhibit F)
+
+=============================================================
+ROOT CAUSE ANALYSIS
+=============================================================
+
+The fraud was enabled by a successful phishing attack that captured the victim's full card credentials. Contributing factors:
+1. The phishing email closely mimicked legitimate bank communications
+2. The victim's account did not have 3D Secure (Verified by Visa) enrolled
+3. Several target merchants did not require additional authentication for high-value transactions
+4. The 72-hour window before detection allowed significant accumulation of charges
+
+=============================================================
+RECOMMENDATIONS
+=============================================================
+
+1. Enroll all premium cardholders in 3D Secure by default
+2. Lower velocity thresholds for CNP transactions to flag after 5 transactions in 12 hours
+3. Implement real-time IP geolocation matching against cardholder's known locations
+4. Enhance phishing detection in customer email communications
+5. Add mandatory cooling-off period for first-time high-value CNP transactions at cryptocurrency exchanges
+
+=============================================================
+FINANCIAL IMPACT
+=============================================================
+
+Total Fraud Loss: $47,892.31
+Recovered via Chargebacks: $31,240.00 (from 15 merchants)
+Net Loss to Institution: $16,652.31
+Investigation Cost: ~$3,200.00
+SAR Filing: Completed (SAR #2024-FIN-00892)
+Law Enforcement Referral: Yes — FBI IC3 complaint filed
+
+=============================================================
+DISPOSITION
+=============================================================
+
+Case Status: CLOSED — CONFIRMED FRAUD
+Cardholder Liability: $0.00 (Regulation E / Zero Liability Policy)
+SAR Filed: Yes
+Law Enforcement Notified: Yes
+Chargeback Initiated: Yes (15 of 23 merchants)
+Account Action: Card replaced, new number issued, 3D Secure enrolled

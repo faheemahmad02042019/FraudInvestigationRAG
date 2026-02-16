@@ -1,0 +1,114 @@
+FRAUD INVESTIGATION REPORT
+Case Number: 2024-002
+Classification: Account Takeover (ATO) — Online Banking
+Status: Closed — Confirmed Fraud
+Date Opened: February 5, 2024
+Date Closed: March 20, 2024
+Lead Investigator: David Park, CFE
+Reviewed By: Lisa Romero, Fraud Investigation Manager
+
+=============================================================
+EXECUTIVE SUMMARY
+=============================================================
+
+This report documents the investigation of an account takeover targeting the online banking profile of Ms. Angela Torres (checking account ending in 7823). The threat actor gained unauthorized access via credential stuffing, changed contact information, added a new payee, and initiated three wire transfers totaling $128,450.00 to accounts at foreign financial institutions. Two of the three wires were intercepted and recalled; one wire of $45,000.00 was successfully transferred and is considered a loss.
+
+=============================================================
+VICTIM INFORMATION
+=============================================================
+
+Account Holder: Angela M. Torres
+Account Number: ****7823 (Checking)
+Account Type: Business Checking — Premier
+Average Balance: $185,000
+Account Open Date: June 2017
+Previous Fraud History: None
+Multi-Factor Authentication: SMS-based (not app-based)
+
+=============================================================
+TIMELINE OF EVENTS
+=============================================================
+
+February 1, 2024 — Threat actor obtained victim's credentials from a third-party data breach (credentials reused from a compromised retail site). Credential stuffing attack executed against online banking portal between 01:00–03:00 AM EST from IP 103.42.xxx.xxx (Vietnam).
+
+February 2, 2024 (04:22 AM) — Successful login. SMS-based MFA bypassed using SIM swap attack. Threat actor had ported victim's phone number to a prepaid device on January 30, 2024.
+
+February 2, 2024 (04:35 AM) — Contact email changed from a.torres@email.com to atorres_secure@protonmail.com. Phone number updated.
+
+February 2, 2024 (05:10 AM) — New payee added: "GlobalTech Solutions Ltd" at First Pacific Bank, Hong Kong (account number 8827-XXXX-XXXX).
+
+February 2, 2024 (05:15–05:45 AM) — Three wire transfer requests submitted:
+  - Wire 1: $45,000.00 to GlobalTech Solutions Ltd (Hong Kong) — COMPLETED
+  - Wire 2: $50,000.00 to Meridian Trading LLC (Singapore) — INTERCEPTED
+  - Wire 3: $33,450.00 to GlobalTech Solutions Ltd (Hong Kong) — INTERCEPTED
+
+February 3, 2024 — Wire operations team flagged Wire 2 and Wire 3 during morning review due to new-payee + high-value + international destination risk rules.
+
+February 5, 2024 — Victim discovered the unauthorized activity when attempting to log in and finding changed credentials. Called fraud hotline. Case opened.
+
+February 6, 2024 — SIM swap confirmed by mobile carrier. Wire recall initiated for all three transfers.
+
+March 1, 2024 — Wire 2 ($50,000) and Wire 3 ($33,450) successfully recalled. Wire 1 ($45,000) could not be recovered — funds already withdrawn from Hong Kong account.
+
+March 20, 2024 — Case closed. SAR filed.
+
+=============================================================
+ATTACK VECTOR ANALYSIS
+=============================================================
+
+This was a multi-stage attack combining:
+
+1. Credential Stuffing: Automated testing of username/password pairs from a leaked database against the bank's online portal. The victim reused her password across multiple sites.
+
+2. SIM Swap: The threat actor social-engineered the victim's mobile carrier (TeleCom USA) to port the phone number to a new SIM. This bypassed SMS-based MFA.
+
+3. Account Manipulation: Once inside, the attacker changed contact information to prevent the victim from receiving alerts, then added fraudulent payees and initiated wire transfers.
+
+Session Analysis:
+- Login session originated from IP 103.42.xxx.xxx (Ho Chi Minh City, Vietnam)
+- Browser fingerprint: Chrome 120 on Windows 11 (victim typically uses Safari on macOS)
+- Session duration: 1 hour 23 minutes
+- 14 distinct actions performed during the session
+
+=============================================================
+EVIDENCE COLLECTED
+=============================================================
+
+1. Online banking audit logs showing all session activity (Exhibit A)
+2. IP geolocation and device fingerprint analysis (Exhibit B)
+3. Mobile carrier SIM swap records (Exhibit C)
+4. Wire transfer documentation and SWIFT messages (Exhibit D)
+5. Victim statement and affidavit (Exhibit E)
+6. Third-party breach data correlation (Exhibit F)
+
+=============================================================
+FINANCIAL IMPACT
+=============================================================
+
+Total Attempted Fraud: $128,450.00
+Recovered (Wire Recall): $83,450.00
+Net Loss: $45,000.00
+Investigation Cost: ~$5,800.00
+SAR Filing: Completed (SAR #2024-FIN-01247)
+
+=============================================================
+RECOMMENDATIONS
+=============================================================
+
+1. Migrate all business accounts from SMS-based MFA to app-based TOTP or hardware security keys
+2. Implement mandatory 24-hour cooling-off period for newly added international payees
+3. Deploy behavioral biometrics to detect anomalous session activity (unusual typing patterns, mouse movements, navigation)
+4. Add real-time alerts for contact information changes that require secondary verification through original contact methods
+5. Implement credential breach monitoring service to proactively alert customers whose credentials appear in known breaches
+6. Add device binding — require step-up authentication when logging in from unrecognized devices
+
+=============================================================
+DISPOSITION
+=============================================================
+
+Case Status: CLOSED — CONFIRMED FRAUD (Account Takeover)
+Customer Liability: $0.00
+SAR Filed: Yes (SAR #2024-FIN-01247)
+Law Enforcement: FBI referral submitted, IC3 complaint filed
+Recovery Status: Partial ($83,450 of $128,450 recovered)
+Account Action: Full credential reset, enrolled in hardware MFA token, new account number issued

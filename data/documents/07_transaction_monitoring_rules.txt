@@ -1,0 +1,150 @@
+TRANSACTION MONITORING RULES DOCUMENTATION
+Document ID: TM-RULES-2024-007
+Version: 5.1
+Effective Date: January 1, 2024
+Department: AML Operations / Fraud Detection
+Classification: Internal Use Only — Restricted
+
+=============================================================
+1. OVERVIEW
+=============================================================
+
+This document describes the transaction monitoring rules deployed across the institution's fraud detection and AML surveillance systems. These rules are designed to detect potentially fraudulent, suspicious, or unauthorized transactions in real time and batch processing modes.
+
+The monitoring system processes approximately 2.5 million transactions daily across all channels (branch, ATM, online, mobile, wire, ACH, card).
+
+=============================================================
+2. REAL-TIME FRAUD DETECTION RULES
+=============================================================
+
+Rule FR-001: High-Value Card Transaction
+- Trigger: Single card transaction exceeding $5,000
+- Channel: POS, e-commerce
+- Action: Real-time score evaluation; block if risk score > 850
+- False positive rate: 2.3%
+
+Rule FR-002: Velocity Check — Card Transactions
+- Trigger: More than 5 card transactions within 1 hour OR more than 10 within 24 hours
+- Channel: All card channels
+- Action: Temporary card hold + SMS/push alert to cardholder
+- False positive rate: 4.1%
+
+Rule FR-003: Geographic Anomaly
+- Trigger: Card transaction in a country/state where the cardholder has no history, within 2 hours of a transaction in the home geography
+- Channel: POS, ATM
+- Action: Block transaction + authentication challenge
+- False positive rate: 6.8%
+
+Rule FR-004: Card-Not-Present High Risk
+- Trigger: CNP transaction at a merchant with fraud rate > 5%, or from IP address on threat intelligence blacklist
+- Channel: E-commerce
+- Action: Step-up authentication (3D Secure challenge)
+- False positive rate: 3.2%
+
+Rule FR-005: ATM Withdrawal Pattern
+- Trigger: ATM withdrawals from 3+ different ATMs within 2 hours, or total daily ATM withdrawals exceeding $2,000
+- Channel: ATM
+- Action: Alert + temporary ATM limit reduction
+- False positive rate: 5.5%
+
+Rule FR-006: First-Time Digital Wallet Transaction
+- Trigger: First transaction using newly provisioned digital wallet (Apple Pay, Google Pay) exceeding $500
+- Channel: Mobile payment
+- Action: Real-time authentication + alert to cardholder
+- False positive rate: 1.8%
+
+=============================================================
+3. BATCH AML MONITORING RULES
+=============================================================
+
+Rule AML-001: Structuring Detection
+- Trigger: Multiple cash transactions by the same customer within a rolling 7-day period that individually are below $10,000 but aggregate to $10,000 or more
+- Frequency: Daily batch
+- Threshold: Aggregate >= $10,000 with no individual transaction >= $10,000
+- Action: Generate alert for AML analyst review
+
+Rule AML-002: Rapid Movement of Funds
+- Trigger: Funds received and transferred out within 48 hours where the transfer amount is >= 80% of the received amount
+- Frequency: Daily batch
+- Threshold: Minimum $5,000 in transferred funds
+- Action: Generate alert for AML analyst review
+
+Rule AML-003: Wire Transfer to High-Risk Jurisdiction
+- Trigger: Outbound wire transfer to FATF grey-list or black-list country
+- Frequency: Real-time + daily batch review
+- Threshold: Any amount
+- Action: Enhanced review; transactions > $25,000 require compliance approval
+
+Rule AML-004: Unusual Cash Activity
+- Trigger: Cash deposits or withdrawals that exceed 3x the customer's historical monthly average
+- Frequency: Weekly batch
+- Threshold: Minimum $15,000 deviation
+- Action: Generate alert for AML analyst review
+
+Rule AML-005: Round Dollar Transactions
+- Trigger: Multiple transactions in round dollar amounts (e.g., $5,000, $9,000, $9,500) by the same customer within 30 days
+- Frequency: Monthly batch
+- Threshold: 3+ round-dollar transactions totaling >= $20,000
+- Action: Generate alert for AML analyst review
+
+Rule AML-006: Dormant Account Activity
+- Trigger: Significant transaction activity on an account dormant for 6+ months
+- Frequency: Daily batch
+- Threshold: Any transaction > $1,000 on a dormant account
+- Action: Generate alert + customer outreach for verification
+
+=============================================================
+4. ACCOUNT TAKEOVER DETECTION RULES
+=============================================================
+
+Rule ATO-001: Contact Information Change + Transaction
+- Trigger: Change of email, phone, or address followed by a high-value transaction (>$1,000) within 24 hours
+- Action: Block transaction + mandatory customer callback verification
+- False positive rate: 8.2%
+
+Rule ATO-002: New Device + High-Risk Action
+- Trigger: Login from unrecognized device followed by password change, payee addition, or wire transfer initiation
+- Action: Step-up authentication + session termination if failed
+- False positive rate: 5.4%
+
+Rule ATO-003: Multiple Failed Login Attempts
+- Trigger: 5+ failed login attempts within 15 minutes from the same username
+- Action: Account lockout for 30 minutes + alert to customer
+- False positive rate: 12.1% (mostly forgotten passwords)
+
+Rule ATO-004: SIM Swap Indicator
+- Trigger: Transaction or authentication attempt within 72 hours of a mobile number change detected through carrier API
+- Action: Block SMS-based authentication + require alternative MFA
+- False positive rate: 3.0%
+
+Rule ATO-005: Session Anomaly
+- Trigger: Browser fingerprint, IP geolocation, or session behavior deviates significantly from the customer's established profile
+- Action: Risk score adjustment + potential authentication challenge
+- False positive rate: 7.6%
+
+=============================================================
+5. RULE PERFORMANCE METRICS
+=============================================================
+
+Key metrics tracked for each rule:
+- Alert Volume: Number of alerts generated per day/week/month
+- False Positive Rate: Percentage of alerts that are not true positives
+- Detection Rate: Percentage of known fraud events caught by the rule
+- Average Investigation Time: Time from alert generation to disposition
+- Financial Impact: Total fraud prevented vs. total fraud losses missed
+
+Quarterly Rule Tuning:
+- Rules with false positive rates > 10% are reviewed for threshold adjustments
+- Rules with detection rates < 50% are evaluated for effectiveness
+- New rules are deployed in shadow mode for 30 days before activation
+- Rule changes require approval from the Model Risk Management team
+
+=============================================================
+6. ALERT DISPOSITION CODES
+=============================================================
+
+Code 01: TRUE POSITIVE — Confirmed fraud or suspicious activity (SAR consideration)
+Code 02: FALSE POSITIVE — Legitimate activity; no further action
+Code 03: INCONCLUSIVE — Insufficient information; enhanced monitoring applied
+Code 04: ESCALATED — Referred to senior investigator or law enforcement
+Code 05: DUPLICATE — Alert related to an existing open case

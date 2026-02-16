@@ -1,0 +1,168 @@
+CHARGEBACK MANAGEMENT PROCEDURES
+Document ID: OPS-CHG-2024-009
+Version: 2.3
+Effective Date: January 1, 2024
+Department: Dispute Resolution / Fraud Operations
+Classification: Internal Use Only
+
+=============================================================
+1. OVERVIEW
+=============================================================
+
+This document outlines the procedures for managing chargebacks arising from fraudulent and disputed transactions. Chargebacks are a critical mechanism for recovering fraud losses and protecting cardholders. Timely and accurate chargeback processing directly impacts the institution's net fraud losses and customer satisfaction.
+
+=============================================================
+2. CHARGEBACK LIFECYCLE
+=============================================================
+
+Phase 1: Dispute Initiation (Day 0)
+- Cardholder contacts the bank to report unauthorized or disputed transaction
+- Frontline agent collects dispute details using the Dispute Intake Form
+- Provisional credit issued to cardholder (for fraud claims over $50 per Reg E, or per Zero Liability policy)
+- Dispute logged in the Dispute Management System (DMS)
+
+Phase 2: Investigation & Classification (Day 1–5)
+- Dispute classified by reason code:
+  * Fraud (Unauthorized Transaction) — Visa RC 10.x / Mastercard RC 48xx
+  * Non-Receipt of Goods/Services — Visa RC 13.x / Mastercard RC 48xx
+  * Not as Described — Visa RC 13.3 / Mastercard RC 4853
+  * Duplicate Processing — Visa RC 12.4 / Mastercard RC 4834
+  * Credit Not Processed — Visa RC 13.6 / Mastercard RC 4860
+
+- Investigator reviews transaction details:
+  * Was 3D Secure authentication used? (Liability shift applies)
+  * Is the merchant domestic or international?
+  * Does the cardholder have a history of disputes?
+  * Was an AVS (Address Verification Service) match obtained?
+  * Was CVV verified?
+
+Phase 3: Chargeback Filing (Day 5–10)
+- If investigation supports the dispute, chargeback filed with the card network
+- Required documentation compiled:
+  * Cardholder dispute form / statement
+  * Transaction records
+  * Any communication with merchant
+  * Fraud investigation findings (if applicable)
+- Chargeback submitted via the network's online dispute platform
+
+Phase 4: Merchant Response / Representment (Day 10–45)
+- Merchant has 30 days to accept or contest the chargeback
+- If merchant submits representment (with compelling evidence):
+  * Evidence reviewed by the dispute resolution team
+  * Determination: Accept representment (reverse chargeback) or proceed to pre-arbitration
+- If merchant does not respond: Chargeback stands, funds returned permanently
+
+Phase 5: Pre-Arbitration / Arbitration (Day 45–120)
+- If representment is contested, case escalated to pre-arbitration
+- Additional evidence may be submitted by both parties
+- If unresolved, escalated to card network arbitration
+- Network makes final binding decision
+- Arbitration fee ($500–$1,500) assessed to the losing party
+
+=============================================================
+3. CHARGEBACK REASON CODES — QUICK REFERENCE
+=============================================================
+
+VISA REASON CODES:
+- 10.1: EMV Liability Shift (Counterfeit)
+- 10.2: EMV Liability Shift (Non-Counterfeit)
+- 10.3: Other Fraud — Card-Present
+- 10.4: Other Fraud — Card-Not-Present
+- 10.5: Visa Fraud Monitoring Program
+- 11.1: Card Recovery Bulletin
+- 12.1: Late Presentment
+- 12.4: Incorrect Account Number
+- 12.5: Incorrect Amount
+- 13.1: Merchandise/Services Not Received
+- 13.2: Cancelled Recurring Transaction
+- 13.3: Not as Described
+- 13.6: Credit Not Processed
+- 13.7: Cancelled Merchandise/Services
+
+MASTERCARD REASON CODES:
+- 4834: Point of Interaction Error
+- 4837: No Cardholder Authorization
+- 4840: Fraudulent Processing of Transaction
+- 4853: Cardholder Dispute — Defective/Not as Described
+- 4855: Goods or Services Not Provided
+- 4859: Services Not Rendered
+- 4860: Credit Not Processed
+- 4863: Cardholder Does Not Recognize — Potential Fraud
+
+=============================================================
+4. TIMEFRAMES AND DEADLINES
+=============================================================
+
+CRITICAL: Missing deadlines results in forfeiture of chargeback rights.
+
+Cardholder Reporting:
+- Reg E (debit): Customer must report within 60 days of statement date
+- Reg Z (credit): Customer must report within 60 days of statement date
+- Zero Liability: Most networks require reporting within 120 days
+
+Chargeback Filing:
+- Visa: Within 120 calendar days of the transaction date (most reason codes)
+- Mastercard: Within 120 calendar days of the transaction date
+- Some exceptions apply (e.g., recurring transactions — 120 days from last transaction)
+
+Representment Response:
+- Visa: 30 calendar days from chargeback date
+- Mastercard: 45 calendar days from chargeback date
+
+Pre-Arbitration:
+- Must be filed within 30 days of representment
+
+=============================================================
+5. LIABILITY SHIFT RULES
+=============================================================
+
+5.1 3D Secure (CNP Transactions)
+- If the issuer enrolled the card in 3D Secure AND the merchant requested authentication:
+  * Authentication successful: Liability shifts to ISSUER (no chargeback right for fraud)
+  * Authentication failed/unavailable: Liability stays with MERCHANT
+- If the issuer did NOT enroll the card: Liability shifts to ISSUER
+
+5.2 EMV Chip (Card-Present Transactions)
+- If both issuer and merchant are EMV-capable: Standard liability applies
+- If merchant is NOT EMV-capable but card has chip: Liability shifts to MERCHANT
+- If card does NOT have chip but merchant is EMV-capable: Liability shifts to ISSUER
+
+=============================================================
+6. CHARGEBACK PERFORMANCE METRICS
+=============================================================
+
+Monitored monthly:
+- Win Rate: Percentage of chargebacks that result in permanent credit to cardholder
+  * Target: > 75%
+  * Current: 68% (improvement opportunity in evidence collection)
+
+- Recovery Rate: Dollar amount recovered through chargebacks as percentage of total fraud losses
+  * Target: > 60%
+  * Current: 62%
+
+- Processing Time: Average days from dispute initiation to chargeback filing
+  * Target: < 7 days
+  * Current: 5.2 days
+
+- Representment Success Rate: Percentage of representments that overturn the chargeback
+  * Current: 31% of chargebacks are represented; 42% of representments succeed
+
+- Friendly Fraud Rate: Percentage of fraud disputes determined to be first-party (friendly) fraud
+  * Current: 18% of fraud disputes flagged as potential friendly fraud
+
+=============================================================
+7. FRIENDLY FRAUD DETECTION
+=============================================================
+
+Red flags for potential friendly fraud:
+1. Cardholder has 3+ fraud disputes in the past 12 months
+2. Disputed transaction matches cardholder's geographic location and device
+3. Digital goods/services were delivered and accessed after the transaction
+4. Cardholder initially confirmed the transaction, then later disputed
+5. Delivery confirmation exists with signature match
+
+Actions for suspected friendly fraud:
+- Flag in the DMS for enhanced review
+- Collect merchant evidence before filing chargeback
+- If confirmed, decline the dispute and inform the cardholder
+- Track repeat offenders for potential account action

@@ -1,0 +1,145 @@
+SAR FILING GUIDELINES AND TEMPLATES
+Document ID: POL-SAR-2024-005
+Version: 2.1
+Effective Date: January 1, 2024
+Department: BSA/AML Compliance
+Classification: Internal Use Only
+
+=============================================================
+1. OVERVIEW
+=============================================================
+
+A Suspicious Activity Report (SAR) is a regulatory filing required under the Bank Secrecy Act (BSA) when a financial institution detects known or suspected violations of federal law, or suspicious transactions related to money laundering, fraud, or terrorist financing. This document provides guidelines for when and how to file SARs.
+
+=============================================================
+2. SAR FILING THRESHOLDS AND TRIGGERS
+=============================================================
+
+2.1 Mandatory Filing Thresholds
+SARs MUST be filed in the following circumstances:
+
+- Insider Abuse: Any known or suspected criminal violation involving an insider (employee, officer, director, agent) regardless of dollar amount
+- Criminal Violations: Transactions aggregating $5,000 or more where a suspect can be identified
+- Unidentified Suspect: Transactions aggregating $25,000 or more where no suspect can be identified
+- Money Laundering: Any transaction the institution knows, suspects, or has reason to suspect involves funds from illegal activity
+- Structuring: Transactions that appear to be structured to evade BSA reporting requirements
+- Terrorist Financing: Any suspected connection to terrorist activity, regardless of dollar amount
+
+2.2 Common Fraud-Related SAR Triggers
+- Credit/debit card fraud with losses exceeding $5,000
+- Account takeover resulting in unauthorized transactions
+- Wire fraud or business email compromise (BEC)
+- Check fraud, counterfeiting, or check kiting
+- Loan fraud or application fraud
+- Synthetic identity fraud
+- Elder financial exploitation
+- Insider misconduct or embezzlement
+
+=============================================================
+3. SAR FILING PROCESS
+=============================================================
+
+Step 1: Identification
+- Fraud detected through monitoring systems, customer reports, or investigation
+- Initial review determines SAR filing obligation
+
+Step 2: Investigation
+- Gather all relevant facts (who, what, when, where, why, how)
+- Document the suspicious activity and supporting evidence
+- Identify all subjects, victims, and accounts involved
+
+Step 3: SAR Narrative Preparation
+- Prepare the narrative section of the SAR (see Section 4 for template)
+- Narrative should be clear, concise, complete, and chronological
+- Include all relevant facts — the narrative is the most critical part of the SAR
+
+Step 4: Internal Review
+- SAR draft reviewed by investigator's supervisor
+- BSA Officer reviews and approves the filing
+- Quality assurance check for completeness and accuracy
+
+Step 5: Filing
+- File electronically through FinCEN's BSA E-Filing System
+- Filing deadline: Within 30 calendar days of initial detection
+- If no suspect is identified, filing deadline extends to 60 calendar days
+- Retain acknowledgment of filing (BSA ID number)
+
+Step 6: Record Retention
+- Maintain a copy of the SAR and all supporting documentation for 5 years
+- Store in the secure SAR database within the case management system
+- Records must be available for regulatory examination
+
+=============================================================
+4. SAR NARRATIVE TEMPLATE
+=============================================================
+
+The SAR narrative should follow this structure:
+
+PARAGRAPH 1 — INTRODUCTION
+"[Institution Name] is filing this SAR to report [type of suspicious activity] involving [subject name(s) or "unknown subject(s)"] and account(s) [account number(s)]. The suspicious activity occurred between [date range] and involved approximately $[amount] in [type of transactions]."
+
+PARAGRAPH 2 — SUBJECT INFORMATION
+"The subject, [name], is a [relationship to institution — customer, non-customer, employee]. [Include relevant identifying information: DOB, SSN (last 4), address, occupation]. The subject has maintained [account type(s)] with the institution since [date]."
+
+PARAGRAPH 3 — DESCRIPTION OF SUSPICIOUS ACTIVITY
+Provide a detailed, chronological description of the suspicious activity:
+- What happened (specific transactions, patterns, behaviors)
+- When it occurred (specific dates and times)
+- How it was detected (monitoring system, customer report, investigation)
+- Why it is suspicious (deviation from expected activity, known fraud patterns)
+- Who is involved (all parties, including accomplices)
+
+PARAGRAPH 4 — INVESTIGATION RESULTS
+"Investigation revealed [summary of findings]. [Include relevant evidence: IP addresses, transaction details, communication records]. [Note any connections to other SARs or ongoing investigations]."
+
+PARAGRAPH 5 — ACTIONS TAKEN
+"The institution has taken the following actions: [account closure, fund recovery, enhanced monitoring, law enforcement referral, etc.]."
+
+=============================================================
+5. COMMON SAR FILING ERRORS TO AVOID
+=============================================================
+
+1. Incomplete Narratives: The narrative must tell the complete story — do not assume the reader has access to your case file
+2. Missing Subject Information: Include all available identifying information for known subjects
+3. Vague Language: Be specific — use exact amounts, dates, and transaction details
+4. Late Filing: SARs must be filed within the regulatory deadline
+5. Disclosing the SAR: NEVER inform the subject or any unauthorized party that a SAR has been filed — this is a federal crime
+6. Omitting Related Accounts: Include ALL accounts associated with the suspicious activity
+7. Insufficient Dollar Amounts: Aggregate all related transactions — don't report individual amounts below threshold when the total exceeds it
+
+=============================================================
+6. SAR AMENDMENT AND CONTINUING ACTIVITY
+=============================================================
+
+6.1 Continuing Activity SARs
+- If suspicious activity continues for 90 days or more after the initial SAR, file a continuation SAR
+- Reference the original SAR's BSA ID number
+- Update the narrative with new information
+- Continue filing every 90 days until the activity ceases
+
+6.2 SAR Amendments
+- Amendments are filed when significant new information becomes available
+- Use the same BSA E-Filing System
+- Reference the original SAR filing
+- Clearly indicate this is an amendment in the narrative
+
+=============================================================
+7. SAR CONFIDENTIALITY
+=============================================================
+
+Federal law (31 USC 5318(g)(2)) prohibits disclosure of a SAR filing to:
+- The subject of the SAR
+- Any person named in the SAR
+- Any unauthorized internal personnel
+- Any external party not authorized by law
+
+Violations of SAR confidentiality can result in:
+- Civil penalties up to $100,000 per violation
+- Criminal penalties including imprisonment
+- Regulatory sanctions against the institution
+
+Authorized recipients of SAR information include:
+- FinCEN and its designees
+- Federal and state law enforcement (with appropriate legal process)
+- Federal and state banking regulators
+- Self-regulatory organizations (with FinCEN approval)

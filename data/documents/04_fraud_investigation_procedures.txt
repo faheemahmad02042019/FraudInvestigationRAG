@@ -1,0 +1,183 @@
+FRAUD INVESTIGATION PROCEDURES & GUIDELINES
+Document ID: POL-FRD-2024-004
+Version: 3.2
+Effective Date: January 1, 2024
+Last Reviewed: December 15, 2023
+Department: Financial Crimes Investigation Unit (FCIU)
+Classification: Internal Use Only
+
+=============================================================
+1. PURPOSE AND SCOPE
+=============================================================
+
+This document establishes standardized procedures for investigating suspected fraud cases within the organization. It applies to all members of the Financial Crimes Investigation Unit (FCIU), fraud analysts, and any personnel involved in fraud detection, investigation, or reporting.
+
+These procedures cover all fraud types including but not limited to:
+- Credit card fraud (card-present and card-not-present)
+- Account takeover (ATO)
+- Synthetic identity fraud
+- Wire and ACH fraud
+- Check fraud
+- Application fraud
+- Internal/employee fraud
+- Insurance fraud
+- Money laundering
+- Elder financial exploitation
+
+=============================================================
+2. CASE INTAKE AND ASSIGNMENT
+=============================================================
+
+2.1 Sources of Fraud Referrals
+Cases may be initiated from the following sources:
+- Automated fraud detection system alerts
+- Customer complaints and reports
+- Law enforcement referrals
+- Internal audit findings
+- Regulatory notifications
+- Whistleblower tips
+- Cross-departmental referrals
+- Industry fraud sharing networks (e.g., consortium data)
+
+2.2 Case Priority Classification
+Upon intake, each case must be assigned a priority level:
+
+CRITICAL (P1): Losses exceeding $100,000 or ongoing active fraud
+- Response time: Immediate (within 1 hour)
+- Assigned to senior investigator
+
+HIGH (P2): Losses between $25,000–$100,000 or suspected fraud ring
+- Response time: Within 4 hours
+- Assigned to experienced investigator
+
+MEDIUM (P3): Losses between $5,000–$25,000
+- Response time: Within 24 hours
+- Standard investigator assignment
+
+LOW (P4): Losses below $5,000 or suspected friendly fraud
+- Response time: Within 72 hours
+- Can be handled by junior investigators
+
+2.3 Case Assignment
+- Cases are assigned through the Case Management System (CMS)
+- Each case receives a unique identifier: [YEAR]-[SEQUENTIAL NUMBER]
+- Investigators should not carry more than 25 active P3/P4 cases simultaneously
+- P1 cases take priority over all other assignments
+
+=============================================================
+3. INVESTIGATION PROCESS
+=============================================================
+
+3.1 Phase 1: Initial Assessment (Day 1–2)
+- Review all available information from the referral source
+- Verify customer identity and account ownership
+- Document initial findings in the case file
+- Determine if immediate protective actions are needed (account freeze, card block)
+- Assess whether the case warrants a full investigation or can be resolved quickly
+
+3.2 Phase 2: Evidence Collection (Day 2–10)
+Evidence must be collected and preserved according to the following standards:
+
+Financial Records:
+- Transaction logs with full metadata (timestamps, IP addresses, device IDs)
+- Account statements for the relevant period (minimum 90 days)
+- Wire transfer documentation (SWIFT messages, Fed wire records)
+- ACH origination and return records
+
+Digital Evidence:
+- IP addresses, geolocation data, and VPN/proxy indicators
+- Device fingerprints and browser metadata
+- Session logs from online/mobile banking platforms
+- Email headers and communication records
+
+Customer Records:
+- Account application documents
+- KYC/CDD documentation
+- Communication history (calls, emails, secure messages)
+- Previous fraud reports or disputes
+
+External Sources:
+- Law enforcement records and reports
+- Credit bureau reports
+- Public records and OSINT findings
+- Industry consortium data and alerts
+
+3.3 Phase 3: Analysis (Day 5–15)
+- Correlate evidence across all sources
+- Identify patterns, anomalies, and indicators of fraud
+- Determine the fraud type, method, and estimated losses
+- Identify all involved parties (victims, perpetrators, accomplices)
+- Conduct link analysis to identify related cases or fraud rings
+- Prepare timeline of events
+
+3.4 Phase 4: Resolution (Day 10–30)
+- Document findings in a formal investigation report
+- Make a determination: Confirmed Fraud, Suspected Fraud, No Fraud, or Inconclusive
+- Calculate total financial impact (direct losses, recovery amounts, investigation costs)
+- Initiate recovery actions (chargebacks, wire recalls, insurance claims)
+- File regulatory reports as required (SAR, CTR)
+- Refer to law enforcement if applicable
+- Implement account-level remediation (new credentials, enhanced monitoring)
+
+=============================================================
+4. DOCUMENTATION STANDARDS
+=============================================================
+
+4.1 Case File Requirements
+Every case file must contain:
+- Case summary sheet with key facts
+- Chronological activity log
+- Evidence inventory with chain of custody
+- Investigator notes and analysis
+- All communications related to the case
+- Final investigation report
+- SAR/CTR filing records (if applicable)
+- Supervisor review and sign-off
+
+4.2 Report Writing Standards
+Investigation reports must be:
+- Objective and factual (no speculation or opinion)
+- Written in clear, professional language
+- Organized chronologically
+- Supported by cited evidence
+- Reviewed by a supervisor before finalization
+- Completed within 30 days of case opening (unless extended)
+
+=============================================================
+5. REGULATORY REPORTING
+=============================================================
+
+5.1 Suspicious Activity Reports (SARs)
+- SARs must be filed for any confirmed or suspected fraud involving $5,000 or more
+- Filing deadline: Within 30 calendar days of detection
+- Use FinCEN Form 111 (BSA E-Filing System)
+- SARs must be reviewed and approved by a designated BSA Officer before submission
+- Maintain SAR records for a minimum of 5 years
+
+5.2 Currency Transaction Reports (CTRs)
+- File CTR for cash transactions exceeding $10,000
+- Includes structured transactions designed to evade reporting thresholds
+
+5.3 Law Enforcement Referrals
+- Cases involving losses over $50,000 should be referred to federal law enforcement
+- Maintain communication through designated law enforcement liaisons
+- Preserve all evidence in anticipation of potential legal proceedings
+
+=============================================================
+6. QUALITY ASSURANCE
+=============================================================
+
+- 10% of closed cases are randomly selected for quality review each quarter
+- Supervisors review all P1 and P2 cases before closure
+- Annual training on investigation procedures is mandatory for all investigators
+- Investigation metrics tracked: closure rate, average time to resolution, recovery rate, SAR accuracy
+
+=============================================================
+7. CONFIDENTIALITY
+=============================================================
+
+All investigation materials are classified as confidential. Investigators must:
+- Never disclose the existence of a SAR filing to any unauthorized party
+- Follow need-to-know principles for sharing case information
+- Store all evidence in the secure case management system
+- Comply with all applicable privacy laws and regulations

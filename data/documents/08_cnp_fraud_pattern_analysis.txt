@@ -1,0 +1,149 @@
+CARD-NOT-PRESENT FRAUD PATTERN ANALYSIS
+Document ID: FRD-CNP-2024-008
+Version: 1.0
+Report Period: Q1–Q4 2023
+Department: Fraud Analytics
+Classification: Internal Use Only
+
+=============================================================
+1. EXECUTIVE SUMMARY
+=============================================================
+
+This report analyzes Card-Not-Present (CNP) fraud patterns observed across the institution's card portfolio during fiscal year 2023. CNP fraud accounted for 78% of total card fraud losses ($12.4M of $15.9M total), representing a 15% increase from 2022. E-commerce transactions continue to be the primary attack vector, with emerging threats in digital wallet provisioning fraud and subscription exploitation.
+
+=============================================================
+2. CNP FRAUD LANDSCAPE
+=============================================================
+
+2.1 Key Statistics — FY 2023
+- Total CNP Fraud Losses: $12,400,000
+- Total CNP Fraud Cases: 18,750
+- Average Loss per Case: $661
+- CNP Fraud Rate: 0.082% of total CNP transaction volume
+- Chargeback Recovery Rate: 62%
+
+2.2 Trend Analysis
+- Q1 2023: $2.8M (relatively stable)
+- Q2 2023: $2.6M (slight decline — new 3D Secure rules deployed)
+- Q3 2023: $3.1M (increase from back-to-school / promotional periods)
+- Q4 2023: $3.9M (holiday season surge — 26% above quarterly average)
+
+=============================================================
+3. TOP CNP FRAUD PATTERNS
+=============================================================
+
+Pattern 1: Enumeration / BIN Attacks
+- Description: Automated testing of card numbers against low-security merchants to identify valid cards. Attackers use scripts to test thousands of card numbers per hour.
+- Volume: 4,200 cases (22% of CNP fraud)
+- Average Loss: $380 per compromised card
+- Target Merchants: Small e-commerce sites without 3D Secure, donation pages, low-value subscription services
+- Detection: Velocity rules (FR-002), merchant category analysis
+- Mitigation: Network-level BIN attack detection, merchant risk scoring
+
+Pattern 2: Stolen Credential Purchases
+- Description: Fraudsters use card credentials obtained from data breaches, phishing, or dark web marketplaces to make unauthorized online purchases.
+- Volume: 6,300 cases (34% of CNP fraud)
+- Average Loss: $820 per case
+- Target Merchants: Electronics retailers, digital goods/gift cards, luxury goods
+- Detection: Geographic anomaly (FR-003), device fingerprinting, address mismatch
+- Mitigation: 3D Secure enrollment, real-time fraud scoring
+
+Pattern 3: Digital Wallet Provisioning Fraud
+- Description: Fraudsters provision stolen card credentials into Apple Pay, Google Pay, or Samsung Pay on their devices, then make in-store contactless payments that bypass CVV checks.
+- Volume: 2,100 cases (11% of CNP fraud) — NEW/EMERGING
+- Average Loss: $1,250 per case
+- Detection: Provisioning velocity, device reputation scoring (FR-006)
+- Mitigation: Enhanced provisioning authentication, cardholder notification
+
+Pattern 4: Subscription / Free Trial Exploitation
+- Description: Fraudsters use stolen cards to sign up for subscription services, extract value (digital goods, credits, virtual currency), then abandon the subscription.
+- Volume: 2,850 cases (15% of CNP fraud)
+- Average Loss: $175 per case
+- Target Services: Streaming platforms, cloud services, gaming subscriptions
+- Detection: Merchant category monitoring, recurring charge patterns
+- Mitigation: Enhanced merchant risk categorization, 3D Secure for recurring enrollments
+
+Pattern 5: Account Manipulation / Friendly Fraud
+- Description: Cardholders make legitimate purchases and then dispute the charges, claiming fraud. Also includes family members using cards without authorization.
+- Volume: 3,300 cases (18% of CNP fraud)
+- Average Loss: $440 per case
+- Detection: Behavioral analysis, repeat dispute patterns, IP/device matching
+- Mitigation: Dispute history scoring, merchant evidence collection tools
+
+=============================================================
+4. HIGH-RISK MERCHANT CATEGORIES
+=============================================================
+
+Ranked by fraud loss volume:
+
+1. Electronics & Computer Retailers — $3.2M (26% of CNP losses)
+   - Fraud Rate: 0.31%
+   - Key Risk: High resale value of goods
+
+2. Digital Goods & Gift Cards — $2.4M (19% of CNP losses)
+   - Fraud Rate: 0.45%
+   - Key Risk: Instant delivery, difficult to reverse
+
+3. Online Marketplaces — $1.8M (15% of CNP losses)
+   - Fraud Rate: 0.18%
+   - Key Risk: Third-party sellers, varied security standards
+
+4. Travel & Airlines — $1.5M (12% of CNP losses)
+   - Fraud Rate: 0.12%
+   - Key Risk: High-value single transactions
+
+5. Cryptocurrency Exchanges — $1.1M (9% of CNP losses)
+   - Fraud Rate: 0.52%
+   - Key Risk: Immediate conversion to untraceable assets
+
+=============================================================
+5. ATTACK VECTOR ANALYSIS
+=============================================================
+
+5.1 Source of Compromised Credentials
+- Data breaches (third-party sites): 42%
+- Phishing campaigns: 28%
+- Dark web marketplaces: 18%
+- Skimming/shimming (later used for CNP): 7%
+- Social engineering: 5%
+
+5.2 Geographic Origin of Fraudulent Transactions
+- Domestic (US): 55%
+- Eastern Europe (Romania, Ukraine, Russia): 18%
+- Southeast Asia (Vietnam, Philippines, Indonesia): 12%
+- West Africa (Nigeria, Ghana): 8%
+- Other: 7%
+
+5.3 Time-of-Day Analysis
+- Peak fraud hours: 1:00 AM – 5:00 AM EST (victim's local time)
+- 62% of fraudulent CNP transactions occur between midnight and 6:00 AM
+- Fraudsters exploit the window when cardholders are least likely to notice real-time alerts
+
+=============================================================
+6. DEFENSIVE EFFECTIVENESS
+=============================================================
+
+6.1 3D Secure Impact
+- Cards enrolled in 3D Secure 2.0: 67% of portfolio
+- CNP fraud rate for enrolled cards: 0.024%
+- CNP fraud rate for non-enrolled cards: 0.198%
+- Estimated fraud prevented by 3D Secure: $8.2M
+
+6.2 Machine Learning Model Performance
+- Current model: Gradient Boosted Decision Tree (v3.2)
+- Detection rate: 89% of confirmed fraud flagged by model
+- False positive rate: 3.1% of legitimate transactions declined
+- Model last retrained: October 2023
+- Next scheduled retrain: April 2024
+
+=============================================================
+7. RECOMMENDATIONS
+=============================================================
+
+1. Accelerate 3D Secure 2.0 enrollment to reach 90% by Q2 2024
+2. Implement network tokenization to replace static card numbers for recurring transactions
+3. Deploy enhanced digital wallet provisioning controls with step-up authentication
+4. Retrain ML fraud model with Q4 2023 data to capture holiday fraud patterns
+5. Implement consortium-level data sharing for BIN attack early detection
+6. Launch customer education campaign on phishing awareness (targeting 42% credential compromise via breaches)
+7. Review and tighten merchant risk scoring for cryptocurrency exchanges and digital goods merchants

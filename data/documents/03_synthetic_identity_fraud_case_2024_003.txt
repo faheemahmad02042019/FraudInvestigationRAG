@@ -1,0 +1,131 @@
+FRAUD INVESTIGATION REPORT
+Case Number: 2024-003
+Classification: Synthetic Identity Fraud
+Status: Closed — Confirmed Fraud Ring
+Date Opened: March 1, 2024
+Date Closed: May 15, 2024
+Lead Investigator: Maria Santos, CFE, CAMS
+Reviewed By: James Chen, Senior Fraud Analyst
+
+=============================================================
+EXECUTIVE SUMMARY
+=============================================================
+
+This report documents the investigation into a synthetic identity fraud ring that created 12 fictitious identities using combinations of real and fabricated personally identifiable information (PII). The ring operated over approximately 18 months, establishing credit profiles, building credit histories through authorized user tradeline piggybacking, and ultimately "busting out" with total losses of $892,000 across 8 financial institutions. Our institution's exposure was $156,000 across 4 accounts.
+
+=============================================================
+SCHEME OVERVIEW
+=============================================================
+
+Synthetic identity fraud involves creating new identities by combining real and fake information. Unlike traditional identity theft where a real person's identity is stolen, synthetic identities are fabricated personas that do not correspond to any single real individual.
+
+The fraud ring used the following methodology:
+
+Phase 1 — Identity Creation (Months 1–3):
+- Combined real Social Security Numbers (SSNs) belonging to minors, elderly individuals, and deceased persons with fabricated names, dates of birth, and addresses
+- Used Credit Privacy Numbers (CPNs) purchased from dark web marketplaces
+- Established utility accounts and mail drops using the synthetic identities
+- Applied for credit to generate initial credit file inquiries
+
+Phase 2 — Credit Building (Months 4–12):
+- Added synthetic identities as authorized users on legitimate accounts (tradeline renting)
+- Obtained secured credit cards with small deposits ($200–$500)
+- Made regular payments to build positive credit history
+- Gradually applied for unsecured credit as scores improved
+- Average credit score achieved: 720 across synthetic identities
+
+Phase 3 — Bust-Out (Months 13–18):
+- Rapidly maxed out all available credit lines
+- Obtained personal loans and lines of credit
+- Cash advances withdrawn and converted to cryptocurrency
+- Accounts abandoned; identities dissolved
+
+=============================================================
+IDENTIFIED SYNTHETIC IDENTITIES
+=============================================================
+
+ID-01: "Michael R. Thompson" — SSN ending 4821 (belongs to a minor, age 7)
+ID-02: "Jennifer L. Davis" — SSN ending 9034 (belongs to deceased individual)
+ID-03: "Christopher A. Martinez" — SSN ending 2156 (CPN, no real match)
+ID-04: "Amanda K. Wilson" — SSN ending 7743 (belongs to elderly nursing home resident)
+ID-05: "James P. Anderson" — SSN ending 3389 (CPN, no real match)
+ID-06: "Patricia M. Taylor" — SSN ending 6612 (belongs to a minor, age 11)
+ID-07: "Robert D. Jackson" — SSN ending 1478 (belongs to deceased individual)
+ID-08: "Linda S. White" — SSN ending 5590 (CPN, no real match)
+ID-09: "William T. Harris" — SSN ending 8267 (belongs to a minor, age 5)
+ID-10: "Barbara J. Clark" — SSN ending 0943 (belongs to elderly individual)
+ID-11: "Richard N. Lewis" — SSN ending 4155 (CPN, no real match)
+ID-12: "Susan E. Robinson" — SSN ending 7721 (belongs to deceased individual)
+
+=============================================================
+OUR INSTITUTION'S EXPOSURE
+=============================================================
+
+Account 1: "Michael R. Thompson" (ID-01)
+  - Product: Unsecured Credit Card, $15,000 limit
+  - Outstanding Balance: $14,892.00
+  - Account Age: 14 months at time of bust-out
+
+Account 2: "Jennifer L. Davis" (ID-02)
+  - Product: Personal Line of Credit, $50,000 limit
+  - Outstanding Balance: $48,500.00
+  - Account Age: 11 months at time of bust-out
+
+Account 3: "Amanda K. Wilson" (ID-04)
+  - Product: Unsecured Credit Card, $25,000 limit
+  - Outstanding Balance: $24,750.00
+  - Account Age: 16 months at time of bust-out
+
+Account 4: "Robert D. Jackson" (ID-07)
+  - Product: Personal Loan, $70,000
+  - Outstanding Balance: $67,858.00
+  - Account Age: 8 months at time of bust-out
+
+Total Exposure: $156,000.00
+
+=============================================================
+DETECTION METHOD
+=============================================================
+
+The fraud ring was detected through a combination of:
+
+1. SSN-Name Mismatch Analysis: Our enhanced identity verification system flagged that SSN ending 4821 was issued in a year inconsistent with the applicant's stated date of birth.
+
+2. Address Clustering: Four of the synthetic identities used addresses within a 2-block radius, all linked to known mail-drop services (CMRA addresses).
+
+3. Cross-Institutional Data Sharing: Participation in the Fraud Industry Consortium revealed that the same SSNs were being used across multiple institutions with slightly different personal details.
+
+4. Behavioral Analysis: All four accounts exhibited identical payment patterns (payments on the 15th of each month, minimum payment only) followed by sudden maximum utilization.
+
+=============================================================
+FINANCIAL IMPACT
+=============================================================
+
+Total Ring Losses (All Institutions): $892,000.00
+Our Institution Losses: $156,000.00
+Recovered: $0.00 (synthetic identities — no real person to pursue)
+Investigation Cost: ~$12,000.00
+SAR Filing: Completed (SAR #2024-FIN-02891)
+
+=============================================================
+RECOMMENDATIONS
+=============================================================
+
+1. Implement SSN issuance date validation against applicant's stated age
+2. Flag applications from known Commercial Mail Receiving Agency (CMRA) addresses
+3. Deploy network analysis to detect clusters of related applications
+4. Require document verification (government-issued ID scan) for all new credit applications
+5. Participate in cross-industry synthetic identity fraud working groups
+6. Implement electronic SSN verification (eCBSV) through the Social Security Administration
+7. Monitor authorized user additions — flag patterns of multiple new authorized users added in short periods
+
+=============================================================
+DISPOSITION
+=============================================================
+
+Case Status: CLOSED — CONFIRMED FRAUD RING
+Recovery Prospects: Minimal (synthetic identities)
+SAR Filed: Yes (SAR #2024-FIN-02891)
+Law Enforcement: US Secret Service referral (financial crimes task force)
+Accounts: Charged off and closed
+Credit Bureau Notification: All 12 synthetic identities reported as fraudulent
